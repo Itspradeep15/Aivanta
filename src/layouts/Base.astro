@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+const { title = "Aivanta AI — Discover smarter AI tools", description = "Discover useful AI tools for work, creativity, and everyday life." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f8fc" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="/">Aivanta<span> AI</span></a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="/tools">AI Tools</a><a href="/about">About</a><a href="/contact">Contact</a>
+        </nav>
+      </header>
+    </div>
+    <slot />
+    <footer class="wrap footer">
+      <span>© {new Date().getFullYear()} Aivanta AI. Discover smarter AI tools. Create more. Do more.</span>
+      <nav class="footerlinks"><a href="/privacy">Privacy</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+    </footer>
+  </body>
+</html>

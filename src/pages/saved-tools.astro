@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { tools } from "../data/tools";
 const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 ---
-<Base title="Saved AI Tools & Recently Viewed | Aivanta AI" description="Keep a personal shortlist of AI tools and quickly return to tools you have recently explored. Saved items stay in this browser.">
+<Base title="Saved AI Tools & Recently Viewed | Aivanta AI" description="Keep a personal shortlist of AI tools and quickly return to tools you have recently explored. Saved items stay in this browser." noIndex={true}>
   <main class="wrap section">
     <span class="eyebrow">Your personal shortlist</span>
     <h1 style="font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.06em">Your saved AI tools</h1>

@@ -37,7 +37,7 @@ const schema = {
       <header class="nav">
         <a class="brand" href="/">Aivanta<span> AI</span></a>
         <nav class="navlinks" aria-label="Main navigation">
-          <a href="/tools">AI Tools</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a>
+          <a href="/tools">AI Tools</a><a href="/guides">Guides</a><a href="/saved-tools">Saved tools</a><a href="/about">About</a><a href="/contact">Contact</a>
         </nav>
       </header>
     </div>
@@ -114,6 +114,32 @@ const schema = {
           localStorage.removeItem("aivanta-analytics-consent");
           banner.hidden = false;
         });
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        const key = "aivanta-saved-tools";
+        const read = () => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
+        const write = (items) => localStorage.setItem(key, JSON.stringify(items));
+        const refresh = () => {
+          const saved = read();
+          document.querySelectorAll("[data-save-tool]").forEach((button) => {
+            const name = button.getAttribute("data-save-tool");
+            const active = saved.includes(name);
+            button.textContent = active ? "♥ Saved" : "♡ Save tool";
+            button.setAttribute("aria-pressed", String(active));
+          });
+          document.querySelectorAll("[data-saved-count]").forEach((node) => node.textContent = String(saved.length));
+        };
+        document.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-save-tool]");
+          if (!button) return;
+          const name = button.getAttribute("data-save-tool");
+          const saved = read();
+          write(saved.includes(name) ? saved.filter(item => item !== name) : [...saved, name]);
+          refresh();
+        });
+        refresh();
       })();
     </script>
   </body>

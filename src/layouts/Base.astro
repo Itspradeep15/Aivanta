@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Aivanta AI — Discover smarter AI tools", description = "Discover useful AI tools for work, creativity, and everyday life." } = Astro.props;
+const { title = "Aivanta AI — Discover smarter AI tools", description = "Discover useful AI tools for work, creativity, and everyday life.", noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const schema = {
   "@context": "https://schema.org",
@@ -16,7 +16,7 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description} />\n    {noIndex && <meta name="robots" content="noindex,follow" />}
     <meta name="theme-color" content="#f7f8fc" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -12,8 +12,9 @@ const guideByCategory = {
 };
 
 export function getStaticPaths() {
+  const makeSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return tools.map((tool) => ({
-    params: { slug: slugify(tool.name) },
+    params: { slug: makeSlug(tool.name) },
     props: { tool }
   }));
 }

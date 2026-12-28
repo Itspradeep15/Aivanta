@@ -23,7 +23,7 @@ const { tool } = Astro.props;
 const related = tools.filter((item) => item.category === tool.category && item.name !== tool.name).slice(0, 4);
 const categoryGuide = guideByCategory[tool.category];
 const title = `${tool.name}: Overview, Uses & How to Evaluate | Aivanta AI`;
-const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} tool. Learn about its listed uses, who may find it useful, what to evaluate, and where to check official details.`;\nconst toolSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: tool.name, applicationCategory: tool.category, description: tool.description, url: tool.url, isAccessibleForFree: "https://schema.org/False" };
+const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} tool. Learn about its listed uses, who may find it useful, what to evaluate, and where to check official details.`;\nconst toolSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: tool.name, applicationCategory: tool.category, description: tool.description, url: tool.url };
 ---
 <Base title={title} description={description}>\n  <script type="application/ld+json" set:html={JSON.stringify(toolSchema)} />
   <main class="wrap section">

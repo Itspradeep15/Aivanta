@@ -27,7 +27,7 @@ export const tools = [
   ,{ name: "CapCut", category: "AI Video", description: "Edit short-form and social videos with creative and AI-assisted tools.", url: "https://www.capcut.com", tags: ["Video Editing", "Social"] }
   ,{ name: "Replit", category: "AI Coding", description: "Build and deploy software with an online development environment and AI assistance.", url: "https://replit.com", tags: ["Coding", "App Building"] }
   ,{ name: "Windsurf", category: "AI Coding", description: "An AI-powered development environment for coding workflows.", url: "https://windsurf.com", tags: ["Coding", "IDE"] }
-  ,{ name: " v0", category: "AI Coding", description: "Generate user interface concepts and application code from prompts.", url: "https://v0.dev", tags: ["UI", "Frontend"] }
+  ,{ name: "v0", category: "AI Coding", description: "Generate user interface concepts and application code from prompts.", url: "https://v0.dev", tags: ["UI", "Frontend"] }
   ,{ name: "Bolt", category: "AI Coding", description: "Create and iterate on web applications with an AI-powered browser development workflow.", url: "https://bolt.new", tags: ["Web Apps", "Prototyping"] }
   ,{ name: "Tabnine", category: "AI Coding", description: "AI code completion and assistance for software development teams.", url: "https://www.tabnine.com", tags: ["Code Completion", "Developer"] }
 

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { tools } from "../data/tools";
+const categories = ["AI Chat","AI Search","AI Design","AI Video","AI Coding"];
+---
+<Base>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Your practical guide to artificial intelligence</span>
+        <h1>Discover smarter AI tools.<br /><span style="color:#6558e8">Create more. Do more.</span></h1>
+        <p>Find useful AI tools for writing, research, design, video, and coding. Explore clear descriptions and choose the right tool for your next idea.</p>
+        <form class="search" action="/tools"><input name="q" aria-label="Search AI tools" placeholder="Search AI tools..." /><button type="submit">Search tools</button></form>
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="sectionhead"><div><span class="eyebrow">Explore the directory</span><h2 style="margin-top:10px">Find the right AI tool</h2></div><a class="toollink" href="/tools">View all tools →</a></div>
+      <div class="grid">
+        {tools.slice(0,6).map(tool => <article class="tool"><span class="cat">{tool.category}</span><h3>{tool.name}</h3><p>{tool.description}</p><div class="tags">{tool.tags.map(tag=><span class="tag">{tag}</span>)}</div><a class="toollink" href={tool.url} target="_blank" rel="noopener noreferrer">Visit tool ↗</a></article>)}
+      </div>
+    </section>
+    <section class="wrap section">
+      <div class="band"><div><h2>Make your next idea happen.</h2><p>Browse the growing Aivanta AI directory and discover tools worth trying.</p></div><a class="cta" href="/tools">Explore AI tools</a></div>
+    </section>
+  </main>
+</Base>

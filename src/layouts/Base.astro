@@ -2,14 +2,30 @@
 import "../styles/global.css";
 const { title = "Aivanta AI — Discover smarter AI tools", description = "Discover useful AI tools for work, creativity, and everyday life.", noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Aivanta AI",
-  url: Astro.site,
-  description: "Discover smarter AI tools. Create more. Do more.",
-  inLanguage: "en"
-};
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Aivanta AI",
+    alternateName: "Aivanta AI Tools Directory",
+    url: Astro.site,
+    description: "An independent directory for discovering, comparing, and saving AI tools, with practical guides for choosing artificial intelligence software."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Aivanta AI Tools Directory",
+    alternateName: "Aivanta AI",
+    url: Astro.site,
+    description: "Discover, compare, and save AI tools for chat, research, design, video, and coding.",
+    inLanguage: "en",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: Astro.site + "tools?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+];
 ---
 <!doctype html>
 <html lang="en">

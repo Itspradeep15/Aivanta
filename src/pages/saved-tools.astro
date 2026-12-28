@@ -34,21 +34,25 @@ const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace
   <script is:inline>
     (() => {
       const read = key => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
-      const saved = read("aivanta-saved-tools");
-      const recent = read("aivanta-recently-viewed");
-      let savedCount = 0, recentCount = 0;
-      document.querySelectorAll("[data-saved-card]").forEach(card => {
-        const show = saved.includes(card.dataset.toolName);
-        card.hidden = !show;
-        if (show) savedCount++;
-      });
-      document.querySelectorAll("[data-recent-card]").forEach(card => {
-        const show = recent.includes(card.dataset.toolName);
-        card.hidden = !show;
-        if (show) { card.style.order = String(recent.indexOf(card.dataset.toolName)); recentCount++; }
-      });
-      document.getElementById("saved-empty").hidden = savedCount > 0;
-      document.getElementById("recent-empty").hidden = recentCount > 0;
+      const render = () => {
+        const saved = read("aivanta-saved-tools");
+        const recent = read("aivanta-recently-viewed");
+        let savedCount = 0, recentCount = 0;
+        document.querySelectorAll("[data-saved-card]").forEach(card => {
+          const show = saved.includes(card.dataset.toolName);
+          card.hidden = !show;
+          if (show) savedCount++;
+        });
+        document.querySelectorAll("[data-recent-card]").forEach(card => {
+          const show = recent.includes(card.dataset.toolName);
+          card.hidden = !show;
+          if (show) { card.style.order = String(recent.indexOf(card.dataset.toolName)); recentCount++; }
+        });
+        document.getElementById("saved-empty").hidden = savedCount > 0;
+        document.getElementById("recent-empty").hidden = recentCount > 0;
+      };
+      window.addEventListener("aivanta-saved-tools-updated", render);
+      render();
     })();
   </script>
 </Base>

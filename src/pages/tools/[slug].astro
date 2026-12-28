@@ -29,7 +29,7 @@ const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} too
   <main class="wrap section">
     <span class="eyebrow">{tool.category} · Aivanta tool profile</span>
     <h1 style="font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.06em">{tool.name}</h1>
-    <p class="muted" style="max-width:780px;line-height:1.8">{tool.description}</p>
+    <p class="muted" style="max-width:780px;line-height:1.8">{tool.description}</p>\n    <button type="button" data-save-tool={tool.name} aria-pressed="false" style="border:1px solid #dcd8ff;background:#f5f3ff;color:#5145c8;border-radius:9px;padding:10px 13px;cursor:pointer">♡ Save tool</button>
     <article class="tool" style="margin-top:24px">
       <h2>What is {tool.name}?</h2>
       <p>{tool.name} is listed in the {tool.category} category in the Aivanta AI directory. Based on its directory description, it may be worth exploring if you are looking for {tool.tags.join(", ").toLowerCase()} workflows. Visit the provider's official website to confirm its current capabilities, supported regions, and terms.</p>

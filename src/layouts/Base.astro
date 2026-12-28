@@ -138,6 +138,7 @@ const schema = {
           const saved = read();
           write(saved.includes(name) ? saved.filter(item => item !== name) : [...saved, name]);
           refresh();
+          window.dispatchEvent(new Event("aivanta-saved-tools-updated"));
         });
         refresh();
       })();

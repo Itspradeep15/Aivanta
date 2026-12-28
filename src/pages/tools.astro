@@ -3,11 +3,12 @@ import Base from "../layouts/Base.astro";
 import { tools } from "../data/tools";
 const q = (Astro.url.searchParams.get("q") || "").toLowerCase();
 const filtered = tools.filter(t => [t.name,t.category,t.description,...t.tags].join(" ").toLowerCase().includes(q));
+const categories = [...new Set(tools.map(tool => tool.category))];
 ---
-<Base title="AI Tools Directory — Aivanta AI" description="Browse AI tools for chat, search, design, video, and coding.">
+<Base title="AI Tools Directory — Compare Chat, Search, Design, Video & Coding Tools | Aivanta" description="Browse and search a curated AI tools directory covering AI chat assistants, research and search, image design, video creation, and coding tools.">
   <main class="wrap section">
     <span class="eyebrow">Aivanta AI directory</span><h1 style="font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.06em">Explore AI tools</h1>
-    <p class="muted">Discover tools for work, creativity, learning, and productivity.</p>
+    <p class="muted">Discover tools for work, creativity, learning, and productivity. Browse {tools.length} tools across {categories.length} categories, or search by name and task.</p>
     <form class="search" action="/tools"><input name="q" value={q} aria-label="Search AI tools" placeholder="Search by name or category..." /><button type="submit">Search</button></form>
     <div class="section"><div class="grid">
       {filtered.map(tool => <article class="tool"><span class="cat">{tool.category}</span><h3>{tool.name}</h3><p>{tool.description}</p><div class="tags">{tool.tags.map(tag=><span class="tag">{tag}</span>)}</div><a class="toollink" href={tool.url} target="_blank" rel="noopener noreferrer">Visit official website ↗</a></article>)}

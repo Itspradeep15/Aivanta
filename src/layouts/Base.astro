@@ -1,6 +1,15 @@
 ---
 import "../styles/global.css";
 const { title = "Aivanta AI — Discover smarter AI tools", description = "Discover useful AI tools for work, creativity, and everyday life." } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aivanta AI",
+  url: Astro.site,
+  description: "Discover smarter AI tools. Create more. Do more.",
+  inLanguage: "en"
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -9,8 +18,18 @@ const { title = "Aivanta AI — Discover smarter AI tools", description = "Disco
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f8fc" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="google-site-verification" content="2tFLTkgzNXeVId-dCmVdUJ63A0CbcjyQs8Y7KdvJSpM" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aivanta AI" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <title>{title}</title>
   </head>
   <body>

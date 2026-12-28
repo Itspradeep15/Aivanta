@@ -44,7 +44,77 @@ const schema = {
     <slot />
     <footer class="wrap footer">
       <span>© {new Date().getFullYear()} Aivanta AI. Discover smarter AI tools. Create more. Do more.</span>
-      <nav class="footerlinks"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/editorial-policy">Editorial policy</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+      <nav class="footerlinks"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/editorial-policy">Editorial policy</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/about">About</a><a href="/contact">Contact</a><button type="button" class="cookie-settings" id="cookie-settings">Cookie settings</button></nav>
     </footer>
+    <aside class="cookie-banner" id="cookie-banner" aria-label="Analytics cookie preferences" hidden>
+      <div class="cookie-copy">
+        <strong>Help us improve Aivanta AI</strong>
+        <p>With your permission, Google Analytics helps us understand anonymous website usage, such as page visits and traffic sources. Analytics is optional. You can reject it and still use the site.</p>
+        <a href="/privacy">Read our Privacy Policy</a>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-reject" id="cookie-reject">Reject analytics</button>
+        <button type="button" class="cookie-accept" id="cookie-accept">Accept analytics</button>
+      </div>
+    </aside>
+    <style>
+      .cookie-banner{position:fixed;z-index:1000;left:20px;right:20px;bottom:20px;max-width:900px;margin:auto;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;color:#172033;border:1px solid #dfe4ee;border-radius:16px;box-shadow:0 12px 40px #10182824}
+      .cookie-banner[hidden]{display:none}
+      .cookie-copy{max-width:590px}.cookie-copy p{margin:6px 0;font-size:14px;line-height:1.55;color:#596579}.cookie-copy a{font-size:13px;color:#315bd6}
+      .cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.cookie-actions button,.cookie-settings{font:inherit;cursor:pointer;border-radius:9px;padding:10px 13px;border:1px solid #cbd3e1;background:#fff;color:#172033}.cookie-actions .cookie-accept{background:#315bd6;color:#fff;border-color:#315bd6}
+      .cookie-settings{font-size:12px;padding:5px 8px}
+      @media(max-width:640px){.cookie-banner{left:10px;right:10px;bottom:10px;display:block;padding:16px}.cookie-actions{margin-top:12px}.cookie-actions button{flex:1}}
+    </style>
+    <script is:inline>
+      (() => {
+        const measurementId = "G-HJQBJH90H5";
+        const banner = document.getElementById("cookie-banner");
+        const accept = document.getElementById("cookie-accept");
+        const reject = document.getElementById("cookie-reject");
+        const settings = document.getElementById("cookie-settings");
+        let analyticsLoaded = false;
+
+        function loadAnalytics() {
+          if (analyticsLoaded) return;
+          analyticsLoaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){ window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("consent", "default", {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+          });
+          window.gtag("config", measurementId, {
+            send_page_view: true,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+          document.head.appendChild(script);
+        }
+
+        const choice = localStorage.getItem("aivanta-analytics-consent");
+        if (choice === "accepted") loadAnalytics();
+        if (!choice) banner.hidden = false;
+
+        accept.addEventListener("click", () => {
+          localStorage.setItem("aivanta-analytics-consent", "accepted");
+          banner.hidden = true;
+          loadAnalytics();
+        });
+        reject.addEventListener("click", () => {
+          localStorage.setItem("aivanta-analytics-consent", "rejected");
+          banner.hidden = true;
+        });
+        settings.addEventListener("click", () => {
+          localStorage.removeItem("aivanta-analytics-consent");
+          banner.hidden = false;
+        });
+      })();
+    </script>
   </body>
 </html>

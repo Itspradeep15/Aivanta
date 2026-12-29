@@ -159,5 +159,18 @@ const schema = [
         refresh();
       })();
     </script>
+    <script is:inline>
+      (() => {
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest("a[data-track-outbound]");
+          if (!link || typeof window.gtag !== "function") return;
+          window.gtag("event", "outbound_click", {
+            tool_name: link.getAttribute("data-tool-name") || "unknown",
+            link_kind: link.getAttribute("data-link-kind") || "official",
+            link_url: link.href
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

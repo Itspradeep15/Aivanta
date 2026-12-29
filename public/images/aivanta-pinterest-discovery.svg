@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#312e81"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs>
+<rect width="1000" height="1500" rx="56" fill="url(#bg)"/>
+<circle cx="820" cy="210" r="230" fill="#8b5cf6" opacity=".14"/><circle cx="170" cy="1190" r="260" fill="#22d3ee" opacity=".10"/>
+<rect x="78" y="84" width="844" height="1332" rx="42" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/>
+<text x="130" y="205" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="5">AIVANTA AI</text>
+<text x="130" y="420" fill="#ffffff" font-family="Arial,sans-serif" font-size="92" font-weight="800">Find the</text>
+<text x="130" y="530" fill="url(#accent)" font-family="Arial,sans-serif" font-size="92" font-weight="800">right AI tool.</text>
+<text x="130" y="620" fill="#d1d5db" font-family="Arial,sans-serif" font-size="34">Discover smarter tools for</text>
+<text x="130" y="672" fill="#d1d5db" font-family="Arial,sans-serif" font-size="34">work, research &amp; creativity.</text>
+<g font-family="Arial,sans-serif" font-size="30" font-weight="700">
+<rect x="130" y="770" width="330" height="90" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#a78bfa"/><text x="295" y="827" fill="#ffffff" text-anchor="middle">AI Chat</text>
+<rect x="490" y="770" width="330" height="90" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#67e8f9"/><text x="655" y="827" fill="#ffffff" text-anchor="middle">AI Search</text>
+<rect x="130" y="890" width="330" height="90" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#67e8f9"/><text x="295" y="947" fill="#ffffff" text-anchor="middle">AI Design</text>
+<rect x="490" y="890" width="330" height="90" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#a78bfa"/><text x="655" y="947" fill="#ffffff" text-anchor="middle">AI Video</text>
+<rect x="310" y="1010" width="330" height="90" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#a78bfa"/><text x="475" y="1067" fill="#ffffff" text-anchor="middle">AI Coding</text>
+</g>
+<text x="130" y="1210" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="700">Explore. Compare. Create.</text>
+<text x="130" y="1300" fill="#a5b4fc" font-family="Arial,sans-serif" font-size="27">aivanta.itspradeep1506.workers.dev</text>
+<text x="130" y="1360" fill="#9ca3af" font-family="Arial,sans-serif" font-size="22">Practical guides • AI tools directory</text>
+</svg>

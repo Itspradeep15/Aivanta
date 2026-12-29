@@ -23,13 +23,16 @@ const { tool } = Astro.props;
 const related = tools.filter((item) => item.category === tool.category && item.name !== tool.name).slice(0, 4);
 const categoryGuide = guideByCategory[tool.category];
 const title = `${tool.name}: Overview, Uses & How to Evaluate | Aivanta AI`;
-const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} tool. Learn about its listed uses, who may find it useful, what to evaluate, and where to check official details.`;\nconst toolSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: tool.name, applicationCategory: tool.category, description: tool.description, url: tool.url };
+const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} tool. Learn about its listed uses, who may find it useful, what to evaluate, and where to check official details.`;
+const toolSchema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: tool.name, applicationCategory: tool.category, description: tool.description, url: tool.url };
 ---
-<Base title={title} description={description}>\n  <script type="application/ld+json" set:html={JSON.stringify(toolSchema)} />
+<Base title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(toolSchema)} />
   <main class="wrap section">
     <span class="eyebrow">{tool.category} · Aivanta tool profile</span>
     <h1 style="font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.06em">{tool.name}</h1>
-    <p class="muted" style="max-width:780px;line-height:1.8">{tool.description}</p>\n    <button type="button" data-save-tool={tool.name} aria-pressed="false" style="border:1px solid #dcd8ff;background:#f5f3ff;color:#5145c8;border-radius:9px;padding:10px 13px;cursor:pointer">♡ Save tool</button>
+    <p class="muted" style="max-width:780px;line-height:1.8">{tool.description}</p>
+    <button type="button" data-save-tool={tool.name} aria-pressed="false" style="border:1px solid #dcd8ff;background:#f5f3ff;color:#5145c8;border-radius:9px;padding:10px 13px;cursor:pointer">♡ Save tool</button>
     <article class="tool" style="margin-top:24px">
       <h2>What is {tool.name}?</h2>
       <p>{tool.name} is listed in the {tool.category} category in the Aivanta AI directory. Based on its directory description, it may be worth exploring if you are looking for {tool.tags.join(", ").toLowerCase()} workflows. Visit the provider's official website to confirm its current capabilities, supported regions, and terms.</p>
@@ -41,9 +44,18 @@ const description = `Explore ${tool.name}, an ${tool.category.toLowerCase()} too
         <li><strong>Pricing:</strong> Confirm current free limits, paid plans, usage caps, and cancellation terms directly with the provider.</li>
         <li><strong>Privacy and rights:</strong> Review data handling, retention, commercial-use terms, and any restrictions before uploading sensitive material or publishing output.</li>
       </ul>
-      <h2>Try a task before you decide</h2>\n      <p>Write down one task you need to complete, test this tool and at least one alternative with the same input, and compare the results. Check whether the output is accurate, how much editing it needs, and whether it fits your workflow. Keep a note of the date and plan you tested because product features and limits can change.</p>\n      <h2>Who might find it useful?</h2>
+      <h2>Try a task before you decide</h2>
+      <p>Write down one task you need to complete, test this tool and at least one alternative with the same input, and compare the results. Check whether the output is accurate, how much editing it needs, and whether it fits your workflow. Keep a note of the date and plan you tested because product features and limits can change.</p>
+      <h2>Who might find it useful?</h2>
       <p>People exploring {tool.category.toLowerCase()} solutions may want to include {tool.name} in a shortlist, then compare it with alternatives using the same task and evaluation criteria. Do not choose based on a feature list alone; test the actual result you need.</p>
-      <h2>Questions to ask before choosing {tool.name}</h2>\n      <ul>\n        <li>Does it support the task and language I need?</li>\n        <li>What are the current usage limits and total costs?</li>\n        <li>How does the provider handle prompts, uploads, and personal data?</li>\n        <li>Can I use and publish the output under the current terms?</li>\n      </ul>\n      <h2>Check plans and product details</h2>
+      <h2>Questions to ask before choosing {tool.name}</h2>
+      <ul>
+        <li>Does it support the task and language I need?</li>
+        <li>What are the current usage limits and total costs?</li>
+        <li>How does the provider handle prompts, uploads, and personal data?</li>
+        <li>Can I use and publish the output under the current terms?</li>
+      </ul>
+      <h2>Check plans and product details</h2>
       <p>For the latest product information, availability, pricing, and terms, use the provider's official website. Compare current plan limits, usage caps, and cancellation terms before purchasing.</p>
       <p><a class="cta" href={tool.affiliateUrl || tool.url} target="_blank" rel={tool.affiliateUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"} data-track-outbound data-tool-name={tool.name} data-link-kind={tool.affiliateUrl ? "affiliate" : "official"}>{tool.affiliateUrl ? `Explore ${tool.name} plans ↗` : `Visit ${tool.name} official website ↗`}</a></p>
       {tool.affiliateUrl && <p class="muted" style="font-size:.85rem">This is an affiliate link. Aivanta may earn a commission if you make a purchase, at no extra cost to you. Recommendations remain based on reader fit.</p>}

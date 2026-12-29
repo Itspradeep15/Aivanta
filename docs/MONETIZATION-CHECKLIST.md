@@ -2,7 +2,7 @@
 
 This is the single source of truth for every legitimate, zero-upfront-cost revenue route. Tick items only after the work is actually complete. Never mark an application as approved or revenue as earned until verified.
 
-## Current snapshot
+## January 1 launch target\n\n- Target: $500/day from January 1, 2027 — an ambition, not a forecast or guarantee. See [January 1 Revenue Launch Plan](./JAN-1-REVENUE-LAUNCH-PLAN.md) for the three-day preparation sprint, realistic revenue routes, and daily tracking.\n\n## Current snapshot
 
 - Website: https://aivanta.itspradeep1506.workers.dev
 - Affiliate tracking/CTA support: implemented in the site; no approved affiliate URLs have been added yet.

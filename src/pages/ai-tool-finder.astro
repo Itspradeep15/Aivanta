@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import { tools } from "../data/tools";
+const categories = [...new Set(tools.map((tool) => tool.category))];
+---
+<Base title="AI Tool Finder — Find AI Tools for Your Task | Aivanta AI" description="Use the free Aivanta AI Tool Finder to shortlist AI chat, search, design, video, and coding tools by task and category. Compare options before checking current pricing and terms.">
+  <main class="wrap section">
+    <span class="eyebrow">Free interactive directory tool</span>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.06em">Find an AI tool for your task</h1>
+    <p class="muted" style="max-width:760px;line-height:1.8">Start with the job you need to do. Search the directory and narrow the shortlist by category. Aivanta listings are starting points, not paid endorsements or claims of hands-on testing. Check each provider's current features, limits, privacy terms, and pricing before choosing.</p>
+    <section class="tool" aria-label="AI tool finder" style="margin-top:24px">
+      <label for="finder-query" style="display:block;font-weight:750;margin-bottom:8px">What do you want to do?</label>
+      <input id="finder-query" type="search" placeholder="e.g. write content, research, make videos, code..." style="width:100%;padding:13px;border:1px solid #dfe3ee;border-radius:10px;font:inherit" />
+      <label for="finder-category" style="display:block;font-weight:750;margin:18px 0 8px">Choose a category</label>
+      <select id="finder-category" style="width:100%;padding:13px;border:1px solid #dfe3ee;border-radius:10px;background:white;font:inherit">
+        <option value="">All categories</option>
+        {categories.map(category => <option value={category}>{category}</option>)}
+      </select>
+      <p id="finder-count" class="muted" aria-live="polite" style="margin:16px 0 0"></p>
+    </section>
+    <section class="section" aria-label="Matching AI tools">
+      <div id="finder-results" class="grid">
+        {tools.map(tool => <article class="tool" data-tool-card data-name={tool.name} data-category={tool.category} data-search={[tool.name,tool.category,tool.description,...tool.tags].join(" ").toLowerCase()}>
+          <span class="cat">{tool.category}</span><h2 style="font-size:1.15rem;margin:10px 0">{tool.name}</h2><p>{tool.description}</p>
+          <div class="tags">{tool.tags.map(tag => <span class="tag">{tag}</span>)}</div>
+          <a class="toollink" href={`/tools/${tool.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>View tool details →</a>
+          <a class="toollink" href={tool.url} target="_blank" rel="noopener noreferrer" data-track-outbound data-tool-name={tool.name} data-link-kind="official">Visit official website ↗</a>
+        </article>)}
+      </div>
+      <p id="finder-empty" class="muted" hidden>No matches yet. Try a broader task or choose “All categories”.</p>
+    </section>
+    <section class="tool">
+      <h2>How to choose from your shortlist</h2>
+      <ol>
+        <li>Test two or three options with the same real task.</li>
+        <li>Compare output quality, editing time, reliability, and export options.</li>
+        <li>Check free-tier limits, paid usage, cancellation terms, and commercial-use rights on the provider's official site.</li>
+        <li>Do not upload confidential information until you have checked the provider's privacy and data controls.</li>
+      </ol>
+      <p><a class="toollink" href="/guides/compare-ai-tools">Use the AI tool comparison checklist →</a></p>
+    </section>
+  </main>
+  <script>
+    const queryInput = document.getElementById("finder-query");
+    const categoryInput = document.getElementById("finder-category");
+    const cards = [...document.querySelectorAll("[data-tool-card]")];
+    const count = document.getElementById("finder-count");
+    const empty = document.getElementById("finder-empty");
+    function filterTools() {
+      const query = queryInput.value.trim().toLowerCase();
+      const category = categoryInput.value;
+      let visible = 0;
+      cards.forEach((card) => {
+        const matches = (!query || card.dataset.search.includes(query)) && (!category || card.dataset.category === category);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      count.textContent = `${visible} of ${cards.length} tools match your search.`;
+      empty.hidden = visible !== 0;
+    }
+    queryInput.addEventListener("input", filterTools);
+    categoryInput.addEventListener("change", filterTools);
+    filterTools();
+  </script>
+</Base>
